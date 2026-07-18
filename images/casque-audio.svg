@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Casque audio">
+  <rect width="600" height="600" fill="#eef2fb"/>
+  <circle cx="300" cy="270" r="150" fill="#1f4da5" opacity="0.25"/>
+  <path d="M180 320v-30a120 120 0 01240 0v30" fill="none" stroke="#1f4da5" stroke-width="22"/><rect x="160" y="310" width="60" height="110" rx="26" fill="#17397a"/><rect x="380" y="310" width="60" height="110" rx="26" fill="#17397a"/>
+  <text x="300" y="545" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#10243a">Casque audio</text>
+</svg>

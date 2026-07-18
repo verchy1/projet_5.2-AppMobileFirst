@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Pagne wax">
+  <rect width="600" height="600" fill="#eaf4f0"/>
+  <circle cx="300" cy="270" r="150" fill="#2f9a76" opacity="0.25"/>
+  <rect x="170" y="200" width="260" height="230" rx="16" fill="#2f9a76"/><path d="M170 260h260M170 320h260M170 380h260" stroke="#12503c" stroke-width="14"/>
+  <text x="300" y="545" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#10243a">Pagne wax</text>
+</svg>

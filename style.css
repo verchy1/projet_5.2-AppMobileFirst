@@ -1,0 +1,546 @@
+/* ============================================================
+   MOBILE-FIRST (375px de référence) — HTML + CSS, zéro JavaScript.
+   Les interactions passent par des cases à cocher / boutons radio
+   cachés, lus par le CSS via :checked et :has().
+   ============================================================ */
+
+:root {
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --primary: #1f4da5;
+  --accent: #2f9a76;
+  --text: #10243a;
+  --muted: #5b6c81;
+  --border: #e1e8f3;
+  --radius: 16px;
+  --touch: 44px; /* taille minimale d'une cible tactile */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden; /* garde-fou : aucun scroll horizontal */
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Les commandes cachées : invisibles, mais focusables au clavier */
+.switch,
+.filter-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* ---------- Header (mobile : simple) ---------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--primary);
+}
+
+/* Recherche masquée en mobile, réapparaît en tablette */
+.search {
+  display: none;
+  flex: 1;
+  max-width: 420px;
+}
+
+.search input {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: inherit;
+}
+
+.cart-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.72rem;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* ---------- Layout boutique (mobile : une seule colonne) ---------- */
+.shop {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 16px;
+}
+
+/* ---------- Filtres (mobile : repliés) ---------- */
+.filters-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--touch);
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chevron {
+  transition: transform 0.25s ease;
+}
+
+/* La case cochée déplie le panneau et retourne le chevron */
+#filters-switch:checked ~ .filters-toggle .chevron {
+  transform: rotate(180deg);
+}
+
+.filters-panel {
+  display: none;
+  padding: 18px;
+  margin-top: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+#filters-switch:checked ~ .filters-panel {
+  display: block;
+}
+
+#filters-switch:focus-visible ~ .filters-toggle {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+fieldset {
+  border: none;
+  margin-bottom: 18px;
+}
+
+fieldset:last-child {
+  margin-bottom: 0;
+}
+
+legend {
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Les labels des filtres : cibles tactiles confortables */
+.filters-panel label {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  padding-left: 30px;
+  position: relative;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* Puce dessinée en CSS, puisque le vrai radio est caché */
+.filters-panel label::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  transition: border-color 0.2s ease;
+}
+
+.filter-input:checked + label {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.filter-input:checked + label::before {
+  border-color: var(--primary);
+  border-width: 6px;
+}
+
+.filter-input:focus-visible + label::before {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ---------- Le filtrage lui-même ----------
+   :has() permet à .shop de savoir quels radios sont cochés,
+   et de masquer les produits qui ne correspondent pas. */
+.shop:has(#cat-artisanat:checked) .product:not([data-category='artisanat']),
+.shop:has(#cat-mode:checked) .product:not([data-category='mode']),
+.shop:has(#cat-electronique:checked) .product:not([data-category='electronique']),
+.shop:has(#prix-bas:checked) .product:not([data-prix='bas']),
+.shop:has(#prix-moyen:checked) .product:not([data-prix='moyen']),
+.shop:has(#prix-haut:checked) .product:not([data-prix='haut']) {
+  display: none;
+}
+
+/* ---------- Catalogue (mobile : 1 colonne) ---------- */
+.catalog h1 {
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+.count {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.product {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.product img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+  padding: 16px;
+}
+
+.product h2 {
+  font-size: 1.05rem;
+}
+
+.desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.product-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.price {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.add {
+  display: grid;
+  place-items: center;
+  min-height: var(--touch);
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.add:active {
+  background: #17397a;
+}
+
+/* Message « aucun résultat ».
+   En CSS pur, on ne peut pas compter les produits restants : on déclare
+   donc explicitement les trois combinaisons qui ne renvoient rien
+   (aucun artisanat ni mode au-dessus de 50 000, aucune électronique en dessous de 20 000). */
+.empty {
+  display: none;
+  padding: 30px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.shop:has(#cat-artisanat:checked):has(#prix-haut:checked) .empty,
+.shop:has(#cat-mode:checked):has(#prix-haut:checked) .empty,
+.shop:has(#cat-electronique:checked):has(#prix-bas:checked) .empty {
+  display: block;
+}
+
+/* ---------- Panier : drawer en mobile ---------- */
+.cart {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  width: min(340px, 88vw);
+  height: 100vh;
+  padding: 18px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+
+/* La case #cart-switch cochée fait glisser le drawer */
+body:has(#cart-switch:checked) .cart {
+  transform: translateX(0);
+}
+
+.cart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-close {
+  display: grid;
+  place-items: center;
+  width: var(--touch);
+  height: var(--touch);
+  border-radius: 12px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.cart-items {
+  flex: 1;
+  list-style: none;
+  overflow-y: auto;
+  padding: 14px 0;
+}
+
+.cart-items li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.item-name {
+  font-size: 0.92rem;
+}
+
+.item-price {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.item-qty {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cart-foot {
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.cart-total {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+.btn-primary {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Fond sombre : n'existe que quand le panier est ouvert */
+.backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(9, 20, 36, 0.5);
+}
+
+body:has(#cart-switch:checked) .backdrop {
+  display: block;
+}
+
+.site-footer {
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* ============================================================
+   TABLETTE — 768px : recherche visible, 2 colonnes, filtres en sidebar
+   ============================================================ */
+@media (min-width: 768px) {
+  .search {
+    display: block;
+  }
+
+  .shop {
+    grid-template-columns: 240px 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+
+  /* Les filtres ne se replient plus : ils deviennent une sidebar */
+  .filters-toggle {
+    display: none;
+  }
+
+  .filters-panel,
+  #filters-switch:checked ~ .filters-panel {
+    display: block;
+    margin-top: 0;
+    position: sticky;
+    top: 88px;
+  }
+
+  .products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .catalog h1 {
+    font-size: 1.7rem;
+  }
+}
+
+/* ============================================================
+   DESKTOP — 1024px : 3 colonnes, panier toujours visible
+   ============================================================ */
+@media (min-width: 1024px) {
+  .shop {
+    grid-template-columns: 250px 1fr;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    padding-right: 380px; /* laisse la place au panier fixe */
+  }
+
+  .products {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Le panier n'est plus un drawer : il reste ouvert */
+  .cart,
+  body:has(#cart-switch:checked) .cart {
+    transform: none;
+    width: 340px;
+    top: 69px;
+    height: calc(100vh - 69px);
+  }
+
+  .cart-close,
+  .cart-btn {
+    display: none;
+  }
+
+  .backdrop,
+  body:has(#cart-switch:checked) .backdrop {
+    display: none;
+  }
+
+  /* Le hover est réservé au desktop (pas de survol au doigt) */
+  .product {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(16, 36, 58, 0.12);
+  }
+
+  .add:hover {
+    background: #17397a;
+  }
+}
+
+@media (min-width: 1440px) {
+  .products {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

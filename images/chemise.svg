@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Chemise en lin">
+  <rect width="600" height="600" fill="#fdf0f2"/>
+  <circle cx="300" cy="270" r="150" fill="#d05a72" opacity="0.25"/>
+  <path d="M230 190l70-30 70 30 60 40-40 55-20-15v170H230V270l-20 15-40-55z" fill="#d05a72"/><path d="M300 160l-25 45 25 30 25-30z" fill="#7a2338"/>
+  <text x="300" y="545" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#3a1220">Chemise en lin</text>
+</svg>

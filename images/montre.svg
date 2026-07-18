@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Montre connectée">
+  <rect width="600" height="600" fill="#f1f0fa"/>
+  <circle cx="300" cy="270" r="150" fill="#5b3fbd" opacity="0.25"/>
+  <rect x="235" y="200" width="130" height="170" rx="30" fill="#5b3fbd"/><rect x="262" y="130" width="76" height="70" rx="14" fill="#2f2470"/><rect x="262" y="370" width="76" height="70" rx="14" fill="#2f2470"/><circle cx="300" cy="285" r="40" fill="#f1f0fa"/>
+  <text x="300" y="545" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#10243a">Montre connectée</text>
+</svg>

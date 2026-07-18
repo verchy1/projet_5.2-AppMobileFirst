@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mboka Shop - Application mobile-first</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Interrupteur du panier : caché, piloté par le bouton 🛒 et par la croix du drawer -->
+    <input class="switch" type="checkbox" id="cart-switch" aria-label="Ouvrir le panier" />
+
+    <header class="app-header">
+      <a class="brand" href="#">Mboka<span>Shop</span></a>
+
+      <!-- Recherche : cachée en mobile, affichée dès la tablette -->
+      <form class="search" role="search">
+        <label class="sr-only" for="q">Rechercher un produit</label>
+        <input id="q" type="search" placeholder="Rechercher un produit…" />
+      </form>
+
+      <label class="cart-btn" for="cart-switch">
+        <span aria-hidden="true">🛒</span>
+        <span class="cart-count">2</span>
+      </label>
+    </header>
+
+    <main class="shop">
+      <!-- Filtres : repliés derrière une case en mobile, sidebar dès la tablette -->
+      <aside class="filters">
+        <input class="switch" type="checkbox" id="filters-switch" aria-label="Afficher les filtres" />
+        <label class="filters-toggle" for="filters-switch">
+          Filtrer les produits
+          <span class="chevron" aria-hidden="true">▾</span>
+        </label>
+
+        <div class="filters-panel">
+          <fieldset>
+            <legend>Catégorie</legend>
+
+            <input class="filter-input" type="radio" name="cat" id="cat-all" checked />
+            <label for="cat-all">Tout</label>
+
+            <input class="filter-input" type="radio" name="cat" id="cat-artisanat" />
+            <label for="cat-artisanat">Artisanat</label>
+
+            <input class="filter-input" type="radio" name="cat" id="cat-mode" />
+            <label for="cat-mode">Mode</label>
+
+            <input class="filter-input" type="radio" name="cat" id="cat-electronique" />
+            <label for="cat-electronique">Électronique</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Prix</legend>
+
+            <input class="filter-input" type="radio" name="prix" id="prix-all" checked />
+            <label for="prix-all">Tous les prix</label>
+
+            <input class="filter-input" type="radio" name="prix" id="prix-bas" />
+            <label for="prix-bas">Moins de 20 000 FCFA</label>
+
+            <input class="filter-input" type="radio" name="prix" id="prix-moyen" />
+            <label for="prix-moyen">20 000 – 50 000 FCFA</label>
+
+            <input class="filter-input" type="radio" name="prix" id="prix-haut" />
+            <label for="prix-haut">Plus de 50 000 FCFA</label>
+          </fieldset>
+        </div>
+      </aside>
+
+      <section class="catalog" aria-label="Catalogue">
+        <h1>Artisanat &amp; mode du Congo</h1>
+        <p class="count">6 produits sélectionnés à Brazzaville</p>
+
+        <div class="products">
+          <article class="product" data-category="artisanat" data-prix="bas">
+            <img src="images/sac-raphia.svg" alt="Sac en raphia tressé" width="600" height="600" loading="lazy" />
+            <div class="product-body">
+              <h2>Sac en raphia</h2>
+              <p class="desc">Tressé à la main à Owando.</p>
+              <div class="product-foot">
+                <span class="price">18 000 FCFA</span>
+                <label class="add" for="cart-switch">Ajouter</label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-category="mode" data-prix="bas">
+            <img src="images/pagne-wax.svg" alt="Pagne wax coloré" width="600" height="600" loading="lazy" />
+            <div class="product-body">
+              <h2>Pagne wax</h2>
+              <p class="desc">6 yards, motifs traditionnels.</p>
+              <div class="product-foot">
+                <span class="price">12 000 FCFA</span>
+                <label class="add" for="cart-switch">Ajouter</label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-category="artisanat" data-prix="moyen">
+            <img src="images/statuette.svg" alt="Statuette Téké en bois" width="600" height="600" loading="lazy" />
+            <div class="product-body">
+              <h2>Statuette Téké</h2>
+              <p class="desc">Bois sculpté, pièce unique.</p>
+              <div class="product-foot">
+                <span class="price">45 000 FCFA</span>
+                <label class="add" for="cart-switch">Ajouter</label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-category="electronique" data-prix="moyen">
+            <img src="images/casque-audio.svg" alt="Casque audio sans fil" width="600" height="600" loading="lazy" />
+            <div class="product-body">
+              <h2>Casque audio</h2>
+              <p class="desc">Bluetooth, 30h d'autonomie.</p>
+              <div class="product-foot">
+                <span class="price">35 000 FCFA</span>
+                <label class="add" for="cart-switch">Ajouter</label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-category="electronique" data-prix="haut">
+            <img src="images/montre.svg" alt="Montre connectée" width="600" height="600" loading="lazy" />
+            <div class="product-body">
+              <h2>Montre connectée</h2>
+              <p class="desc">Suivi d'activité et notifications.</p>
+              <div class="product-foot">
+                <span class="price">120 000 FCFA</span>
+                <label class="add" for="cart-switch">Ajouter</label>
+              </div>
+            </div>
+          </article>
+
+          <article class="product" data-category="mode" data-prix="moyen">
+            <img src="images/chemise.svg" alt="Chemise en lin" width="600" height="600" loading="lazy" />
+            <div class="product-body">
+              <h2>Chemise en lin</h2>
+              <p class="desc">Coupe droite, tissu respirant.</p>
+              <div class="product-foot">
+                <span class="price">25 000 FCFA</span>
+                <label class="add" for="cart-switch">Ajouter</label>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="empty">Aucun produit ne correspond à ces filtres.</p>
+      </section>
+    </main>
+
+    <!-- Panier : drawer en mobile, colonne fixe en desktop -->
+    <aside class="cart" aria-label="Panier">
+      <header class="cart-head">
+        <h2>Votre panier</h2>
+        <label class="cart-close" for="cart-switch" aria-hidden="true">✕</label>
+      </header>
+
+      <ul class="cart-items">
+        <li>
+          <div>
+            <p class="item-name">Sac en raphia</p>
+            <p class="item-price">18 000 FCFA</p>
+          </div>
+          <span class="item-qty">×1</span>
+        </li>
+        <li>
+          <div>
+            <p class="item-name">Pagne wax</p>
+            <p class="item-price">12 000 FCFA</p>
+          </div>
+          <span class="item-qty">×1</span>
+        </li>
+      </ul>
+
+      <footer class="cart-foot">
+        <p class="cart-total">Total <strong>30 000 FCFA</strong></p>
+        <button class="btn-primary" type="button">Passer la commande</button>
+      </footer>
+    </aside>
+
+    <!-- Fond sombre derrière le drawer : le cliquer referme le panier -->
+    <label class="backdrop" for="cart-switch" aria-hidden="true"></label>
+
+    <footer class="site-footer">
+      <p>© 2026 Akieni Academy — Projet 5.2 · Mobile-first &amp; Grid</p>
+    </footer>
+  </body>
+</html>
